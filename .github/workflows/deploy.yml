@@ -25,6 +25,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # Public by design: inlined into the client bundle for the live QNDX quote.
+          NEXT_PUBLIC_FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./out

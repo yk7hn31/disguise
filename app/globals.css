@@ -12,6 +12,7 @@
   --chevron: #4f525d;
   --blue: #3182f6;
   --blue-dim: #2c69c0;
+  --red: #f04452;
   --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
   color-scheme: dark;
 }

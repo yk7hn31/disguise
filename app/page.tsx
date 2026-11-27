@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import styles from "./page.module.css";
 import Header from "./Header";
 import PageTransition from "./PageTransition";
 import { ChevronIcon, DollarIcon, HelpIcon, UsFlagIcon, WonIcon } from "./icons";
+import { signedPct, tone, usd, usePortfolio } from "./portfolio";
 
 const menuItems = [
   { label: "주식 대여료", value: "주식 빌려주고 받기", valueClass: styles.valueBlue },
@@ -13,6 +16,8 @@ const menuItems = [
 ];
 
 export default function Home() {
+  const { value, totalPct } = usePortfolio();
+
   return (
     <PageTransition>
       <div className={styles.page}>
@@ -67,7 +72,10 @@ export default function Home() {
                   <div>
                     <div className={styles.assetLabel}>해외주식</div>
                     <div className={styles.assetValue}>
-                      $95.44 <span className={styles.negative}>-4.2%</span>
+                      {usd(value)}{" "}
+                      <span className={tone(totalPct, { up: styles.positive, down: styles.negative })}>
+                        {signedPct(totalPct, 1)}
+                      </span>
                     </div>
                   </div>
                 </Link>

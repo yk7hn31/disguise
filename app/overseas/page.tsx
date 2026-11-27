@@ -1,9 +1,15 @@
+"use client";
+
 import styles from "./page.module.css";
 import Header from "../Header";
 import PageTransition from "../PageTransition";
 import { CheckCircleIcon, ChevronIcon, DonutIcon, HelpIcon, ListIcon, Sparkline } from "../icons";
+import { COST, SHARES, TICKER, pct, signedNum, signedUsd, tone, usd, usePortfolio } from "../portfolio";
 
 export default function OverseasStocks() {
+  const { value, total, totalPct, daily, dailyPct } = usePortfolio();
+  const toneClass = (n: number) => tone(n, { up: styles.red, down: styles.blue });
+
   return (
     <PageTransition>
       <div className={styles.page}>
@@ -25,7 +31,7 @@ export default function OverseasStocks() {
             내 투자
             <HelpIcon size={14} />
           </div>
-          <div className={styles.investTotal}>$95.26</div>
+          <div className={styles.investTotal}>{usd(value)}</div>
           <div className={styles.feeNote}>
             <CheckCircleIcon />
             예상 수수료·세금 포함
@@ -34,18 +40,22 @@ export default function OverseasStocks() {
           <dl className={styles.stats}>
             <div className={styles.stat}>
               <dt>원금</dt>
-              <dd>$99.68</dd>
+              <dd>{usd(COST)}</dd>
             </div>
             <div className={styles.stat}>
               <dt>총 수익</dt>
-              <dd className={styles.blue}>-$4.42 (4.4%)</dd>
+              <dd className={toneClass(total)}>
+                {signedUsd(total)} ({pct(totalPct, 1)})
+              </dd>
             </div>
             <div className={styles.stat}>
               <dt>
                 일간 수익
                 <HelpIcon size={15} />
               </dt>
-              <dd className={styles.blue}>-$0.04 (0.04%)</dd>
+              <dd className={toneClass(daily)}>
+                {signedUsd(daily)} ({pct(dailyPct, 2)})
+              </dd>
             </div>
           </dl>
 
@@ -92,12 +102,14 @@ export default function OverseasStocks() {
               100
             </span>
             <span className={styles.stockName}>
-              <span className={styles.ticker}>QNDX</span>
-              <span className={styles.quantity}>4주</span>
+              <span className={styles.ticker}>{TICKER}</span>
+              <span className={styles.quantity}>{SHARES}주</span>
             </span>
             <span className={styles.stockValue}>
-              <span className={styles.price}>$95.26</span>
-              <span className={styles.blue}>-4.42 (4.4%)</span>
+              <span className={styles.price}>{usd(value)}</span>
+              <span className={toneClass(total)}>
+                {signedNum(total)} ({pct(totalPct, 1)})
+              </span>
             </span>
           </a>
         </section>

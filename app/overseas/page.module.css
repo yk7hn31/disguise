@@ -18,6 +18,10 @@
   color: var(--blue-bright);
 }
 
+.red {
+  color: var(--red);
+}
+
 /* Month summary */
 .summary {
   display: flex;
@@ -111,6 +115,10 @@
 
 .stat dd.blue {
   color: var(--blue-bright);
+}
+
+.stat dd.red {
+  color: var(--red);
 }
 
 .weightRow {

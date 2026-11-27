@@ -161,6 +161,12 @@
   color: var(--blue);
 }
 
+.positive {
+  margin-left: 1px;
+  font-weight: 600;
+  color: var(--red);
+}
+
 /* Monthly profit */
 .profit {
   display: flex;
