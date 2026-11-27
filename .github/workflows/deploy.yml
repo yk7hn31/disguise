@@ -27,7 +27,7 @@ jobs:
       - run: npm run build
         env:
           # Public by design: inlined into the client bundle for the live QNDX quote.
-          NEXT_PUBLIC_FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
+          NEXT_PUBLIC_FINNHUB_KEY: ${{ secrets.NEXT_PUBLIC_FINNHUB_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
