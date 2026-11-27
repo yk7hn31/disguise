@@ -4,13 +4,14 @@ import Link from "next/link";
 import styles from "./page.module.css";
 import Header from "./Header";
 import PageTransition from "./PageTransition";
+import Tabs from "./Tabs";
 import { ChevronIcon, DollarIcon, HelpIcon, UsFlagIcon, WonIcon } from "./icons";
 import { signedPct, tone, usd, usePortfolio } from "./portfolio";
 
 const menuItems = [
   { label: "주식 대여료", value: "주식 빌려주고 받기", valueClass: styles.valueBlue },
-  { label: "거래·입출금·환전 내역" },
-  { label: "주문 내역", value: "이번 달 0건", valueClass: styles.valueGray },
+  { label: "거래·입출금·환전 내역", href: "/history" },
+  { label: "주문 내역", value: "이번 달 0건", valueClass: styles.valueGray, href: "/history" },
   { label: "해외주식담보대출" },
   { label: "내 권리" },
 ];
@@ -23,12 +24,7 @@ export default function Home() {
       <div className={styles.page}>
         <Header title="토스증권" action="관리" />
 
-        <nav className={styles.tabs}>
-          <button className={`${styles.tab} ${styles.tabActive}`} aria-current="page">
-            자산
-          </button>
-          <button className={styles.tab}>수익분석</button>
-        </nav>
+        <Tabs active="/" />
 
         <main className={styles.main}>
           <section className={`${styles.card} ${styles.account}`}>
@@ -90,7 +86,12 @@ export default function Home() {
 
           <section className={`${styles.card} ${styles.menu}`}>
             {menuItems.map((item) => (
-              <a key={item.label} href="#" className={styles.menuRow}>
+              <Link
+                key={item.label}
+                href={item.href ?? "#"}
+                transitionTypes={item.href ? ["nav-forward"] : undefined}
+                className={styles.menuRow}
+              >
                 <span>{item.label}</span>
                 <span className={styles.menuRight}>
                   {item.value && <span className={item.valueClass}>{item.value}</span>}
@@ -98,7 +99,7 @@ export default function Home() {
                     <ChevronIcon />
                   </span>
                 </span>
-              </a>
+              </Link>
             ))}
           </section>
 

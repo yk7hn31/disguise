@@ -6,6 +6,10 @@ import { useEffect, useState } from "react";
 export const TICKER = "QNDX";
 export const SHARES = 4;
 export const COST = 99.68;
+export const AVG_PRICE = COST / SHARES;
+
+// Every trade in the account, newest first.
+export const TRADES = [{ date: "9월 28일", time: "18:30", ticker: TICKER, shares: SHARES, amount: COST }];
 
 // Shown until the first live quote arrives, or always if no API key is configured.
 const FALLBACK_QUOTE = { price: 21.97, prevClose: 21.46 }; // 2026-11-27 close
@@ -50,6 +54,8 @@ export function usePortfolio() {
   const total = value - COST;
   const daily = SHARES * (quote.price - quote.prevClose);
   return {
+    price: quote.price,
+    priceChange: quote.price - quote.prevClose,
     value,
     total,
     totalPct: (total / COST) * 100,

@@ -1,0 +1,41 @@
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  background: var(--surface);
+}
+
+.list {
+  list-style: none;
+  padding: 8px 24px 40px;
+}
+
+.trade {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.date {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-sub);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.amount {
+  color: var(--text-strong);
+}
+
+.time {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-muted);
+}

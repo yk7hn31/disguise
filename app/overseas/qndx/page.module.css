@@ -1,0 +1,45 @@
+.quote {
+  padding: 16px 24px 28px;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.price {
+  margin-top: 16px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 38px;
+  color: var(--text-strong);
+  letter-spacing: -0.3px;
+}
+
+.change {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+.section {
+  padding: 22px 24px 26px;
+  border-top: 16px solid var(--bg);
+}
+
+.section h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.section dl {
+  margin-top: 14px;
+  padding-right: 0;
+}
+

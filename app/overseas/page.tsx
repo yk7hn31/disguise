@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import styles from "./page.module.css";
 import Header from "../Header";
 import PageTransition from "../PageTransition";
@@ -95,7 +96,7 @@ export default function OverseasStocks() {
 
           <div className={styles.groupLabel}>해외주식</div>
 
-          <a href="#" className={styles.stock}>
+          <Link href="/overseas/qndx" transitionTypes={["nav-forward"]} className={styles.stock}>
             <span className={styles.stockLogo}>
               나스닥
               <br />
@@ -111,7 +112,7 @@ export default function OverseasStocks() {
                 {signedNum(total)} ({pct(totalPct, 1)})
               </span>
             </span>
-          </a>
+          </Link>
         </section>
       </div>
     </PageTransition>

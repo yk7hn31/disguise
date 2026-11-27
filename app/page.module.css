@@ -5,38 +5,6 @@
   background: var(--bg);
 }
 
-/* Tabs */
-.tabs {
-  display: flex;
-  height: 52px;
-  padding: 0 24px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--divider);
-}
-
-.tab {
-  position: relative;
-  flex: 1;
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--text-sub);
-}
-
-.tabActive {
-  font-weight: 700;
-  color: var(--text);
-}
-
-.tabActive::after {
-  content: "";
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  bottom: -1px;
-  height: 2px;
-  background: var(--text);
-}
-
 /* Cards */
 .main {
   display: flex;

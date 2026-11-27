@@ -1,0 +1,86 @@
+.blue {
+  color: var(--blue);
+}
+
+.red {
+  color: var(--red);
+}
+
+.summary {
+  padding: 24px;
+}
+
+.label {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--text-sub);
+}
+
+.total {
+  margin-top: 2px;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 36px;
+  color: var(--text-strong);
+  letter-spacing: -0.3px;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+.stats div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.stats dt {
+  color: var(--text-sub);
+}
+
+.stats dd {
+  color: var(--text);
+}
+
+.stats dd.blue {
+  color: var(--blue);
+}
+
+.stats dd.red {
+  color: var(--red);
+}
+
+.breakdown {
+  padding: 22px 24px;
+}
+
+.breakdown h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ticker {
+  color: var(--text);
+}
+
+.sub {
+  margin-left: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-sub);
+}
